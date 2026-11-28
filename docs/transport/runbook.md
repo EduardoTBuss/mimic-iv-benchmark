@@ -2,7 +2,7 @@
 
 ## Sintético em Windows
 
-Execute a partir do worktree da campanha com Python 3.12. `uv.lock` fixa todas as dependências da campanha. O grupo `transport` instala CatBoost 1.2.10 da distribuição oficial, sob licença Apache-2.0. As tabelas do teste são fabricadas a partir de uma semente fixa. [CatBoost](https://github.com/catboost/catboost/blob/master/LICENSE)
+Execute a partir do worktree da campanha com Python 3.12. `uv.lock` fixa todas as dependências da campanha. O grupo `transport` instala CatBoost 1.2.10 da distribuição oficial, sob licença Apache-2.0. As tabelas do teste são fabricadas a partir de uma semente fixa. [CatBoost](https://github.com/catboost/catboost/blob/v1.2.10/LICENSE)
 
 ```powershell
 uv sync --locked --group transport
@@ -57,11 +57,12 @@ $run = Join-Path $private 'transport-empirical-v1'
 $route = Join-Path $private 'route.local.json'
 $ed = 'C:/datasets/mimic-iv-ed/extracted/mimic-iv-ed-2.2/ed'
 $hospitalPatients = '<caminho autorizado MIMIC-IV Hosp v2.2/hosp/patients.csv.gz>'
+$stanfordVisits = Join-Path $env:USERPROFILE 'Downloads/visits.csv'
 $arguments = @('--mode','empirical','--out',$run,'--route',$route,
   '--boston-triage',(Join-Path $ed 'triage.csv.gz'),
   '--boston-edstays',(Join-Path $ed 'edstays.csv.gz'),
   '--boston-patients',$hospitalPatients,
-  '--stanford-visits','C:/Users/eduar/Downloads/visits.csv')
+  '--stanford-visits',$stanfordVisits)
 & .venv/Scripts/python.exe -m triagebench.transport run @arguments --stage audit
 ```
 
@@ -94,4 +95,4 @@ A única exportação de resultados automatizada é `pattern_counts_v1`, uma tab
 
 Para execução longa em Linux, depois da autorização e da checagem do host, aplique o perfil de `configs/profiles/x299.yaml` e os limites mais restritivos do [runbook do servidor](../runbook_server.md). Use o mesmo mecanismo documentado `nohup setsid` para destacar o processo, com PID e log privado de estados, um worker e duas threads. Confirme processo, PID, SHA, temperatura, RAM e disco antes de relançar. No x299 deixe livre a carga de mamografia e use o monitor térmico do host. Se o host não oferece o monitor ou estiver ocupado, a etapa permanece sem rota operacional. O piloto sintético local mede o custo do fluxo; ele não dimensiona um treino no dado real.
 
-O checkpoint do coordenador, em `%LOCALAPPDATA%/mimic-ed-mc-med-campaign/checkpoint.md`, registra a sessão, a última cota confiável e o próximo comando. Abra o worktree antes de usar `codex resume 01a21fe9-a342-7543-bffc-4f695fe29ed5`.
+O checkpoint do coordenador, em `%LOCALAPPDATA%/mimic-ed-mc-med-campaign/checkpoint.md`, registra a sessão, a última cota confiável e o próximo comando. Abra o worktree e use `codex resume` com o ID registrado localmente.
