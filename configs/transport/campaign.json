@@ -1,0 +1,105 @@
+{
+  "id": "mimic-iv-ed-2.2-to-mc-med-1.0.1-v1",
+  "frozen_on": "2026-11-27",
+  "input_versions": {
+    "boston_ed": "2.2",
+    "boston_age": "MIMIC-IV 2.2",
+    "stanford": "1.0.1"
+  },
+  "minimum_effective_patients_per_cell": 200,
+  "minimum_patients_per_esi": 50,
+  "equivalence_margin_log_or": null,
+  "maximum_invalid_bootstrap_fraction_exclusive": 0.01,
+  "association_seed": 20261127,
+  "association_bootstrap_draws": 5000,
+  "prediction_bootstrap_draws": 2000,
+  "prediction_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "primary_prediction_seed": 1,
+  "workers": 1,
+  "threads": 2,
+  "max_attempts": 2,
+  "min_free_gib": 2,
+  "min_available_ram_gib": 2,
+  "timeouts_seconds": {
+    "audit": 300,
+    "association": 300,
+    "prediction": 2400,
+    "report": 300
+  },
+  "grids": {
+    "logistic": [
+      {
+        "C": 0.1
+      },
+      {
+        "C": 1.0
+      }
+    ],
+    "catboost": [
+      {
+        "depth": 4,
+        "iterations": 200,
+        "learning_rate": 0.05
+      },
+      {
+        "depth": 6,
+        "iterations": 200,
+        "learning_rate": 0.05
+      }
+    ]
+  },
+  "harmonization": {
+    "ranges": {
+      "temperature": [
+        14.2,
+        26.0,
+        45.0,
+        47.0
+      ],
+      "heartrate": [
+        0.0,
+        0.0,
+        350.0,
+        390.0
+      ],
+      "resprate": [
+        0.0,
+        0.0,
+        300.0,
+        330.0
+      ],
+      "o2sat": [
+        0.0,
+        0.0,
+        100.0,
+        150.0
+      ],
+      "sbp": [
+        0.0,
+        0.0,
+        375.0,
+        375.0
+      ],
+      "dbp": [
+        0.0,
+        0.0,
+        375.0,
+        375.0
+      ]
+    },
+    "boston_celsius_like": [
+      25.0,
+      45.0
+    ],
+    "rooming_min_valid_fraction": 0.9,
+    "rooming_max_minutes": 10080.0
+  },
+  "stanford_rooming_diagnostic": true,
+  "disclosure_threshold": 11
+}

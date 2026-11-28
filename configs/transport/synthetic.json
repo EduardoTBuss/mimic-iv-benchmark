@@ -1,0 +1,102 @@
+{
+  "id": "synthetic-smoke-v1",
+  "frozen_on": "2026-11-27",
+  "input_versions": {
+    "boston_ed": "synthetic",
+    "boston_age": "synthetic",
+    "stanford": "synthetic"
+  },
+  "minimum_effective_patients_per_cell": 5,
+  "minimum_patients_per_esi": 5,
+  "equivalence_margin_log_or": null,
+  "maximum_invalid_bootstrap_fraction_exclusive": 0.01,
+  "association_seed": 20261127,
+  "association_bootstrap_draws": 250,
+  "prediction_bootstrap_draws": 120,
+  "prediction_seeds": [
+    1,
+    2
+  ],
+  "primary_prediction_seed": 1,
+  "workers": 1,
+  "threads": 1,
+  "max_attempts": 2,
+  "min_free_gib": 0.1,
+  "min_available_ram_gib": 0.1,
+  "timeouts_seconds": {
+    "audit": 120,
+    "association": 120,
+    "prediction": 180,
+    "report": 120
+  },
+  "grids": {
+    "logistic": [
+      {
+        "C": 0.1
+      },
+      {
+        "C": 1.0
+      }
+    ],
+    "catboost": [
+      {
+        "depth": 3,
+        "iterations": 15,
+        "learning_rate": 0.1
+      },
+      {
+        "depth": 4,
+        "iterations": 15,
+        "learning_rate": 0.1
+      }
+    ]
+  },
+  "harmonization": {
+    "ranges": {
+      "temperature": [
+        14.2,
+        26.0,
+        45.0,
+        47.0
+      ],
+      "heartrate": [
+        0.0,
+        0.0,
+        350.0,
+        390.0
+      ],
+      "resprate": [
+        0.0,
+        0.0,
+        300.0,
+        330.0
+      ],
+      "o2sat": [
+        0.0,
+        0.0,
+        100.0,
+        150.0
+      ],
+      "sbp": [
+        0.0,
+        0.0,
+        375.0,
+        375.0
+      ],
+      "dbp": [
+        0.0,
+        0.0,
+        375.0,
+        375.0
+      ]
+    },
+    "boston_celsius_like": [
+      25.0,
+      45.0
+    ],
+    "rooming_min_valid_fraction": 0.9,
+    "rooming_max_minutes": 10080.0
+  },
+  "stanford_rooming_diagnostic": true,
+  "disclosure_threshold": 11
+}

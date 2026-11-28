@@ -1,0 +1,3 @@
+# Local authorization records belong outside this checkout.
+route.local.json
+comparability.local.json
